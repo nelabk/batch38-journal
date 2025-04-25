@@ -1,0 +1,19 @@
+
+<h6>Task name:</h6>
+<span><%= @task.task_name %></span>
+<br>
+<h6>Description:</h6>
+<p><%= @task.description %></p>
+<br>
+<h6>Due date:</h6>
+<span><%= @task.due_date %></span>
+<br>
+<br>
+<%= link_to "Edit task", edit_category_task_path(@category, @task) %>
+<%= link_to "Delete task", category_task_path(@category, @task), data: {
+                turbo_method: :delete,
+                turbo_confirm: "Are you sure?"
+            } %>
+<br>
+<br>
+<%= link_to "Back to the category", category_path(@category) %>

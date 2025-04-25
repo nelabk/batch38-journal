@@ -1,0 +1,15 @@
+<h1> All Tasks for "<%= @category.category_name %>" </h1>
+
+<% @tasks.each do |task| %>
+    <h6>Task name:</h6>
+    <span><%= task.task_name %></span>
+    <br>
+    <h6>Description:</h6>
+    <p><%= task.description %></p>
+    <br>
+    <h6>Due date:</h6>
+    <span><%= task.due_date %></span>
+<% end %>
+<br>
+<br>
+<%= link_to "Back to the category", category_path(@category) %>

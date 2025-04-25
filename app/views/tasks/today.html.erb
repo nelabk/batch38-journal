@@ -1,0 +1,11 @@
+<h1> Tasks for Today (<%= Date.today.strftime("%B %d, %Y") %>) </h1>
+
+<% if @tasks_for_today.any? %>
+    <ul>
+        <% @tasks_for_today.each do |task| %>
+            <li><%= link_to task.task_name, [task.category, task] %> - Due: <%= task.due_date %></li>
+        <% end %>
+    </ul>
+<% else %>
+    <p>No tasks due today.</p>
+<% end %>

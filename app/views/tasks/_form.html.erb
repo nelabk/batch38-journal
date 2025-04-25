@@ -1,0 +1,23 @@
+
+<%= form_with model: [ category, task] do |form| %>
+  <div>
+    <%= form.label :task_name %><br>
+    <%= form.text_field :task_name, size: 40 %>
+    
+  </div>
+
+  <div>
+    <%= form.label :description %><br>
+    <%= form.text_area :description, rows: 7, cols: 100 %><br>
+   
+  </div>
+
+  <div>
+    <%= form.label :due_date %><br>
+    <%= form.date_field :due_date %>
+  </div>
+
+  <div>
+    <%= form.submit class: "btn btn-outline-secondary" %>
+  </div>
+<% end %>

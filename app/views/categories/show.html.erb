@@ -1,0 +1,22 @@
+<h1><%= @category.category_name %></h1>
+
+<p><%= simple_format @category.description %></p>
+
+<%= link_to "Edit Category", edit_category_path %>
+<%= link_to "Delete Category", category_path(@category), data: { 
+                        turbo_method: :delete, 
+                        turbo_confirm: "Are you sure?"
+                        } %> 
+<br>
+<%= link_to "Home", categories_path %>
+<br>
+<br>
+<h4>Tasks (<%= @category.tasks.count %>) </h4>
+<%= render @category.tasks %>
+<br>
+<br>
+<%= link_to "All Tasks", category_tasks_path(@category) %>
+<br>
+<br>
+<h2>Add a task:</h2>
+<%= render "tasks/form", category: @category, task: @task %>

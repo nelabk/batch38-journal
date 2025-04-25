@@ -1,0 +1,21 @@
+<%= form_with model: category do |form| %>
+  <div>
+    <%= form.label :category_name %><br>
+    <%= form.text_field :category_name, size: 40 %>
+    <% category.errors.full_messages_for(:category_name).each do |message| %>
+      <div><%= message %></div>
+    <% end %>
+  </div>
+
+  <div>
+    <%= form.label :description %><br>
+    <%= form.text_area :description, rows: 7, cols: 100 %><br>
+    <% category.errors.full_messages_for(:description).each do |message| %>
+      <div><%= message %></div>
+    <% end %>
+  </div>
+
+  <div>
+    <%= form.submit class: "btn btn-outline-secondary" %>
+  </div>
+<% end %>
